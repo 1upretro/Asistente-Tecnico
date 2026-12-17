@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Asistente Técnico</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a73e8">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f0f4f8;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    #loader {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+      color: #555;
+      background: #f0f4f8;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="loader">Cargando Asistente Técnico...</div>
+  <iframe 
+    id="appFrame"
+    src="https://script.google.com/macros/s/AKfycbzDq2yTvkVWuKanfUw9PBRz8b_aivWbxoA-dnrf89lZeuRoJs7RHzaIvIvvSzifYic_/exec"
+    allow="camera; microphone"
+    onload="document.getElementById('loader').style.display='none';">
+  </iframe>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(err => console.log('SW error:', err));
+      });
+    }
+  </script>
+</body>
+</html>
